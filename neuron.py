@@ -12,6 +12,17 @@ def neuron(input_1, input_2, weight_1, weight_2, bias):
 
     return output
 
-print(neuron(2, 3, 4, 5, 7))
-print(neuron(3, -3, 4, -5, -7))
-print(neuron(8, 5, -2, -3, 5))
+results = []
+
+neurons = [
+    [4, 5, 7],
+    [6, -9, -5]
+]
+
+for neuron_parameters in neurons:
+
+    output = neuron(2, 3, neuron_parameters[0], neuron_parameters[1], neuron_parameters[2])
+
+    results.append(output)
+
+print(results)
