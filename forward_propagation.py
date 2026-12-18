@@ -1,21 +1,15 @@
-from neuron import neuron
+from layers import process_layer
 
-# Forward propagation
-def forward_propagation(inputs, weights, bias):
+def forward_propagation(inputs, weights, biases):
+
     for layer_index in range(len(weights)):
 
-        outputs = []
-
-        for neuron_index in range(len(weights[layer_index])):
-
-            output = neuron(
+            output = process_layer(
                 inputs,
-                weights[layer_index][neuron_index],
-                bias[layer_index][neuron_index]
+                weights[layer_index],
+                biases[layer_index]
             )
 
-            outputs.append(output)
-
-        inputs = outputs
-
-    return outputs
+            inputs = output
+            
+    return output

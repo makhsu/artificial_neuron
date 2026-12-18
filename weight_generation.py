@@ -2,25 +2,27 @@ import random
 
 # Weight and bias generation
 def generate_weights_and_biases():
+
     weights = []
     bias = []
 
-    weights_layer = []
-    bias_layer = []
+    for layers in range(3):
+        weights_layer = []
+        bias_layer = []
 
-    for x in range(3):
-        numbers = []
+        for neurons in range(3):
+            numbers = []
 
-        for y in range(3):
+            for weights_index in range(3):
+                number = random.random()
+                numbers.append(number)
+
+            weights_layer.append(numbers)
+
             number = random.random()
-            numbers.append(number)
+            bias_layer.append(number)
 
-        weights_layer.append(numbers)
-
-        number = random.random()
-        bias_layer.append(number)
-
-    weights.append(weights_layer)
-    bias.append(bias_layer)
+        weights.append(weights_layer)
+        bias.append(bias_layer)
 
     return weights, bias

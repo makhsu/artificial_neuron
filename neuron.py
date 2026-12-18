@@ -1,5 +1,5 @@
 # Neuron function
-def neuron(inputs, weights, bias):
+def process_neuron(inputs, weights, bias):
 
     weighted_sum = 0
 
@@ -14,3 +14,5 @@ def neuron(inputs, weights, bias):
         output = weighted_sum
 
     return output
+
+# 
